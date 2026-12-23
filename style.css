@@ -56,6 +56,8 @@ h1, h2, .name, .foot-name { font-family: Cormorant, Georgia, serif; font-weight:
 }
 .hero-text { position: relative; z-index: 1; max-width: 640px; }
 .name { font-size: 1.75rem; line-height: 1; margin-bottom: 40px; }
+/* The other language of the page, in the corner of the first screen. */
+.lang { position: absolute; z-index: 1; top: 20px; right: var(--side); padding: 10px 0; font-size: 1rem; text-decoration: none; text-shadow: 0 0 12px var(--night), 0 0 4px var(--night); }
 h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1.04; letter-spacing: -.01em; }
 h1 em { display: block; font-style: normal; color: var(--clay); text-wrap: balance; }
 .lead { max-width: 30em; margin-top: 28px; color: var(--dim); text-wrap: pretty; }
@@ -78,8 +80,36 @@ h1 em { display: block; font-style: normal; color: var(--clay); text-wrap: balan
 h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.12; }
 .text p { margin-top: 18px; color: var(--dim); text-wrap: pretty; }
 
+/* A page of text: the policy and the terms. */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 32px var(--side) 0;
+}
+.bar a { text-decoration: none; padding-block: 10px; }
+.bar a:hover, .lang:hover { text-decoration: underline; }
+.bar .name { margin: 0; }
+.paper { max-width: 760px; margin-inline: auto; padding: 56px var(--side) 0; color: var(--dim); }
+.paper h1 { font-size: clamp(1.875rem, calc((100vw - 2 * var(--side)) / 9), 3.5rem); color: var(--marble); }
+.paper h2 { font-size: 1.875rem; margin-top: 56px; color: var(--marble); }
+.paper h3 { font-size: 1.0625rem; font-weight: 600; margin-top: 32px; color: var(--marble); }
+.paper p, .paper ul { margin-top: 14px; text-wrap: pretty; }
+.paper h3 + p { margin-top: 6px; }
+.paper ul { padding-left: 1.2em; }
+.paper li + li { margin-top: 10px; }
+.paper li::marker { color: var(--clay); }
+.paper b { font-weight: 600; color: var(--marble); }
+.paper a { color: var(--marble); }
+.paper .date { font-size: .9375rem; }
+.paper .first { font-size: 1.25rem; line-height: 1.5; color: var(--marble); margin-top: 28px; }
+
 footer { padding: 72px var(--side) 56px; text-align: center; color: var(--dim); }
 .foot-name { font-size: 2rem; line-height: 1.2; color: var(--marble); }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin-top: 20px; font-size: 1rem; }
+.foot-links a { padding-block: 10px; }
 .credits { margin-top: 40px; font-size: .875rem; text-wrap: balance; }
 
 /* A phone: the statue on top, the words under it, as in the app. */
